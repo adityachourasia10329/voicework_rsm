@@ -23,10 +23,7 @@ import {
   Activity,
   Zap,
   Radio,
-  SlidersHorizontal,
-  Clock,
-  Play,
-  LayoutDashboard
+  SlidersHorizontal
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -86,67 +83,6 @@ export default function HomePage() {
       />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24">
-        
-        {/* ============================================================ */}
-        {/* GALLERY, DASHBOARD & OUR CHANNEL LEVEL SWITCHER ROW          */}
-        {/* ============================================================ */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-white/[0.08]">
-          <div className="flex flex-wrap items-center gap-2 bg-[#12131C] p-1.5 rounded-2xl border border-white/[0.08] shadow-inner">
-            <button
-              onClick={() => handleTabChange('dashboard')}
-              className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-heading font-bold transition-all flex items-center space-x-2 ${
-                activeTab === 'dashboard'
-                  ? 'bg-gradient-to-r from-[#FF4D36] to-[#FF7A59] text-white shadow-[0_0_18px_rgba(255,77,54,0.45)]'
-                  : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
-              }`}
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              <span>Dashboard Overview</span>
-            </button>
-
-            <button
-              onClick={() => handleTabChange('gallery')}
-              className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-heading font-bold transition-all flex items-center space-x-2 ${
-                activeTab === 'gallery'
-                  ? 'bg-[#6B70F0] text-white shadow-[0_0_18px_rgba(107,112,240,0.45)]'
-                  : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
-              }`}
-            >
-              <FolderKanban className="w-4 h-4" />
-              <span>Projects Gallery</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/20 text-white font-bold ml-1">
-                {projects.length}
-              </span>
-            </button>
-
-            <button
-              onClick={() => handleTabChange('channel')}
-              className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-heading font-bold transition-all flex items-center space-x-2 ${
-                activeTab === 'channel'
-                  ? 'bg-gradient-to-r from-red-600 via-[#FF4D36] to-[#FF7A59] text-white shadow-[0_0_18px_rgba(255,0,0,0.45)]'
-                  : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
-              }`}
-            >
-              <Youtube className="w-4 h-4 text-red-500 fill-red-500/20" />
-              <span>Our Channel</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 font-bold ml-1 hidden md:inline">
-                @rsmglobalsatsang
-              </span>
-            </button>
-          </div>
-
-          <div className="flex items-center space-x-3 text-xs font-mono text-[#9FA4B8]">
-            <span className="hidden sm:inline">Active Level:</span>
-            <span className="text-white font-bold px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] uppercase tracking-wider text-[11px]">
-              {activeTab === 'dashboard'
-                ? 'Studio Dashboard'
-                : activeTab === 'channel'
-                ? 'RSM Global Satsang (@rsmglobalsatsang)'
-                : 'Projects Gallery'}
-            </span>
-          </div>
-        </div>
-
         {activeTab === 'dashboard' ? (
           /* ============================================================ */
           /* DASHBOARD VIEW (Futuristic Workstation & Superlist Hero)     */
