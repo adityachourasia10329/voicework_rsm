@@ -88,32 +88,8 @@ export default function HomePage() {
           /* DASHBOARD VIEW (Futuristic Workstation & Superlist Hero)     */
           /* ============================================================ */
           <div className="space-y-10 max-w-5xl mx-auto">
-            {/* Grounded Futuristic Hero Section (Superlist Style) */}
-            <div className="text-center max-w-3xl mx-auto pt-2 pb-4">
-              
-              {/* Telemetry Badge */}
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.1] text-xs font-mono text-[#9FA4B8] mb-5 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-[#27A376] shadow-[0_0_8px_#27A376]" />
-                <span className="text-white font-medium">NEURAL SEPARATION ENGINE v2.0</span>
-                <span className="text-[#646982]">•</span>
-                <span className="text-[#FF7A59]">SUB-3MS HOT STORE</span>
-              </div>
-
-              {/* Headline with Superpower Gradient (Attached Photo 2) */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-extrabold tracking-tight text-white leading-[1.1]">
-                Audio Separation with{' '}
-                <span className="text-superpower drop-shadow-[0_0_35px_rgba(255,77,54,0.35)]">
-                  Superpowers
-                </span>
-              </h1>
-
-              <p className="mt-4 text-base sm:text-lg text-[#9FA4B8] leading-relaxed max-w-2xl mx-auto">
-                Next-generation stem demixing powered by BS-RoFormer &amp; DeepFilterNet3. 
-                Surgical visual spectrogram editing and zero-loss video remuxing without stream re-encoding.
-              </p>
-
-              {/* Action Buttons in Superlist Palette */}
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            {/* Action Buttons in Superlist Palette */}
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
                 <button
                   onClick={() => setIsIngestOpen(true)}
                   className="btn-coral px-6 py-3 rounded-xl font-semibold text-sm flex items-center space-x-2 shadow-[0_4px_24px_rgba(255,77,54,0.4)] hover:shadow-[0_8px_32px_rgba(255,77,54,0.6)] transition-all"
@@ -143,10 +119,9 @@ export default function HomePage() {
                   onClick={() => handleTabChange('editor')}
                   className="btn-purple px-6 py-3 rounded-xl text-sm font-semibold text-white flex items-center space-x-2 shadow-[0_4px_24px_rgba(107,112,240,0.35)] hover:shadow-[0_8px_32px_rgba(107,112,240,0.55)] transition-all"
                 >
-                  <SlidersHorizontal className="w-4 h-4" />
-                  <span>Launch Studio Editor</span>
-                </button>
-              </div>
+                <SlidersHorizontal className="w-4 h-4" />
+                <span>Launch Studio Editor</span>
+              </button>
             </div>
 
             {/* Ingestion & Workstation Launchpad Grid (Futuristic Glass Cards) */}
