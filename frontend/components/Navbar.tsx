@@ -53,76 +53,65 @@ export const Navbar: React.FC<NavbarProps> = ({
         </Link>
 
         {/* Center Futuristic Pill Navigation */}
-        <div className="flex items-center space-x-5">
-          <nav className="flex items-center p-1 rounded-full bg-[#161726]/80 border border-white/[0.08] backdrop-blur-md shadow-inner">
-            <button
-              onClick={() => handleNavClick('dashboard')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center space-x-1.5 transition-all ${
-                activeTab === 'dashboard'
-                  ? 'bg-gradient-to-r from-[#FF4D36] to-[#FF7A59] text-white shadow-[0_0_15px_rgba(255,77,54,0.4)] font-semibold'
-                  : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
-              }`}
-            >
-              <LayoutDashboard className="w-3.5 h-3.5" />
-              <span>Dashboard</span>
-            </button>
+        <nav className="flex items-center p-1 rounded-full bg-[#161726]/80 border border-white/[0.08] backdrop-blur-md shadow-inner">
+          <button
+            onClick={() => handleNavClick('dashboard')}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center space-x-1.5 transition-all ${
+              activeTab === 'dashboard'
+                ? 'bg-gradient-to-r from-[#FF4D36] to-[#FF7A59] text-white shadow-[0_0_15px_rgba(255,77,54,0.4)] font-semibold'
+                : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
+            }`}
+          >
+            <LayoutDashboard className="w-3.5 h-3.5" />
+            <span>Dashboard</span>
+          </button>
 
-            <button
-              onClick={() => handleNavClick('gallery')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center space-x-1.5 transition-all ${
-                activeTab === 'gallery'
-                  ? 'bg-[#6B70F0] text-white shadow-[0_0_15px_rgba(107,112,240,0.4)] font-semibold'
-                  : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
-              }`}
-            >
-              <FolderKanban className="w-3.5 h-3.5" />
-              <span>Gallery</span>
-              {projectCount !== undefined && (
-                <span className="ml-1 text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-white/20 text-white font-bold">
-                  {projectCount}
-                </span>
-              )}
-            </button>
-
-            <button
-              onClick={() => handleNavClick('channel')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center space-x-1.5 transition-all ${
-                activeTab === 'channel'
-                  ? 'bg-gradient-to-r from-red-600 via-[#FF4D36] to-[#FF7A59] text-white shadow-[0_0_15px_rgba(255,0,0,0.45)] font-semibold'
-                  : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
-              }`}
-              title="RSM Global Satsang YouTube Channel"
-            >
-              <Youtube className="w-3.5 h-3.5 text-red-500 fill-red-500/20" />
-              <span>Our Channel</span>
-            </button>
-
-            <button
-              onClick={() => handleNavClick('editor')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center space-x-1.5 transition-all ${
-                activeTab === 'editor'
-                  ? 'bg-gradient-to-r from-[#6B70F0] to-[#FF5DB1] text-white shadow-[0_0_15px_rgba(255,93,177,0.4)] font-semibold'
-                  : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
-              }`}
-              title="Open Editor Space"
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Editor</span>
-              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-[#FF4D36]/20 text-[#FF7A59] border border-[#FF4D36]/30 font-bold uppercase">
-                Studio
+          <button
+            onClick={() => handleNavClick('gallery')}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center space-x-1.5 transition-all ${
+              activeTab === 'gallery'
+                ? 'bg-[#6B70F0] text-white shadow-[0_0_15px_rgba(107,112,240,0.4)] font-semibold'
+                : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
+            }`}
+          >
+            <FolderKanban className="w-3.5 h-3.5" />
+            <span>Gallery</span>
+            {projectCount !== undefined && (
+              <span className="ml-1 text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-white/20 text-white font-bold">
+                {projectCount}
               </span>
-            </button>
-          </nav>
+            )}
+          </button>
 
+          <button
+            onClick={() => handleNavClick('channel')}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center space-x-1.5 transition-all ${
+              activeTab === 'channel'
+                ? 'bg-gradient-to-r from-red-600 via-[#FF4D36] to-[#FF7A59] text-white shadow-[0_0_15px_rgba(255,0,0,0.45)] font-semibold'
+                : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
+            }`}
+            title="RSM Global Satsang YouTube Channel"
+          >
+            <Youtube className="w-3.5 h-3.5 text-red-500 fill-red-500/20" />
+            <span>Our Channel</span>
+          </button>
 
-          {/* Real-time Architecture Status Indicator (bpssite telemetry style) */}
-          <div className="hidden xl:flex items-center space-x-3">
-            <div className="status-indicator-box">
-              <span className="status-dot-pulse" />
-              <span>HOT STORE &lt; 3ms</span>
-            </div>
-          </div>
-        </div>
+          <button
+            onClick={() => handleNavClick('editor')}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center space-x-1.5 transition-all ${
+              activeTab === 'editor'
+                ? 'bg-gradient-to-r from-[#6B70F0] to-[#FF5DB1] text-white shadow-[0_0_15px_rgba(255,93,177,0.4)] font-semibold'
+                : 'text-[#9FA4B8] hover:text-white hover:bg-white/[0.04]'
+            }`}
+            title="Open Editor Space"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>Editor</span>
+            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-[#FF4D36]/20 text-[#FF7A59] border border-[#FF4D36]/30 font-bold uppercase">
+              Studio
+            </span>
+          </button>
+        </nav>
 
         {/* Right CTA - Superlist Coral Button with Glow */}
         <div className="flex items-center space-x-2.5 flex-shrink-0">
