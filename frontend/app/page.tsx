@@ -22,8 +22,7 @@ import {
   FileAudio,
   Activity,
   Zap,
-  Radio,
-  SlidersHorizontal
+  Radio
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -88,42 +87,6 @@ export default function HomePage() {
           /* DASHBOARD VIEW (Futuristic Workstation & Superlist Hero)     */
           /* ============================================================ */
           <div className="space-y-10 max-w-5xl mx-auto">
-            {/* Action Buttons in Superlist Palette */}
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
-                <button
-                  onClick={() => setIsIngestOpen(true)}
-                  className="btn-coral px-6 py-3 rounded-xl font-semibold text-sm flex items-center space-x-2 shadow-[0_4px_24px_rgba(255,77,54,0.4)] hover:shadow-[0_8px_32px_rgba(255,77,54,0.6)] transition-all"
-                >
-                  <UploadCloud className="w-4 h-4" />
-                  <span>Ingest New Media</span>
-                  <ArrowRight className="w-4 h-4 ml-0.5 opacity-80" />
-                </button>
-
-                <button
-                  onClick={() => handleTabChange('gallery')}
-                  className="glass-panel px-6 py-3 rounded-xl text-sm font-medium text-white hover:bg-white/[0.08] hover:border-white/[0.2] transition-all flex items-center space-x-2"
-                >
-                  <FolderKanban className="w-4 h-4 text-[#6B70F0]" />
-                  <span>Projects Gallery ({projects.length})</span>
-                </button>
-
-                <button
-                  onClick={() => handleTabChange('channel')}
-                  className="px-6 py-3 rounded-xl text-sm font-semibold text-white border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 transition-all flex items-center space-x-2 shadow-[0_4px_20px_rgba(255,0,0,0.25)]"
-                >
-                  <Youtube className="w-4 h-4 text-red-500 fill-red-500/20" />
-                  <span>Our Channel Feed</span>
-                </button>
-
-                <button
-                  onClick={() => handleTabChange('editor')}
-                  className="btn-purple px-6 py-3 rounded-xl text-sm font-semibold text-white flex items-center space-x-2 shadow-[0_4px_24px_rgba(107,112,240,0.35)] hover:shadow-[0_8px_32px_rgba(107,112,240,0.55)] transition-all"
-                >
-                <SlidersHorizontal className="w-4 h-4" />
-                <span>Launch Studio Editor</span>
-              </button>
-            </div>
-
             {/* Ingestion & Workstation Launchpad Grid (Futuristic Glass Cards) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
